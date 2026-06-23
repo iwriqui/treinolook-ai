@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TreinoLook AI v5</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#11141a">
+<style>
+:root{--bg:#0f1115;--card:#171a21;--card2:#11141a;--text:#f2f4f8;--muted:#aab0bd;--line:#2a2f3a;--accent:#54d17a;--danger:#ff6b6b;--warn:#ffcc66}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+header{padding:18px 14px;background:var(--card2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+h1{font-size:22px;margin:0 0 4px}.sub{font-size:13px;color:var(--muted)}main{padding:12px;max-width:1180px;margin:auto}
+.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:12px}.tabs button{min-width:132px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:14px 0 8px}
+label{display:block;color:var(--muted);font-size:13px;margin:8px 0 4px}
+input,select,textarea,button{width:100%;border:1px solid var(--line);border-radius:10px;background:#10131a;color:var(--text);padding:10px;font-size:15px}
+textarea{min-height:72px}button{cursor:pointer;background:#1f6f3f;border-color:#2d8b54;font-weight:700}
+button.secondary{background:#222733;border-color:#394150}button.danger{background:#4c2020;border-color:#783636}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.hidden{display:none}.small{font-size:12px;color:var(--muted)}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}.item:last-child{border-bottom:0}
+.ok{color:var(--accent)}.bad{color:var(--danger)}.warn{color:var(--warn)}.big{font-size:26px;margin-bottom:8px}.result{line-height:1.55}
+.thumb{width:66px;height:66px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#0b0d12}.preview{width:100%;max-height:300px;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:#0b0d12;margin-top:8px}
+.pieceTitle{display:flex;gap:10px;align-items:center}.listBox{max-height:430px;overflow:auto}.checkline{display:flex;align-items:center;gap:8px;padding:6px 0}.checkline input{width:auto}
+.kpi{background:#10131a;border:1px solid var(--line);border-radius:12px;padding:12px}.kpi b{font-size:20px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 8px;font-size:12px;color:var(--muted);margin:2px}
+</style>
+</head>
+<body>
+<header>
+<h1>TreinoLook AI v5</h1>
+<div class="sub">Personal stylist de treino • cadastro por foto • análise do look vestido • ranking • dashboard • backup</div>
+</header>
+
+<main>
+<div class="tabs">
+<button class="secondary" onclick="tab('ia')">IA Look</button>
+<button class="secondary" onclick="tab('avaliar')">Avaliar Foto</button>
+<button class="secondary" onclick="tab('cadastro')">Cadastro</button>
+<button class="secondary" onclick="tab('indisp')">Peças Sujas</button>
+<button class="secondary" onclick="tab('historico')">Histórico</button>
+<button class="secondary" onclick="tab('ranking')">Ranking</button>
+<button class="secondary" onclick="tab('stats')">Dashboard</button>
+<button class="secondary" onclick="tab('regras')">Regras</button>
+<button class="secondary" onclick="tab('backup')">Backup</button>
+</div>
+
+<section id="ia" class="card">
+<h2>🤖 IA montar look</h2>
+<div class="grid">
+<div><label>Tipo de treino</label><select id="treino"><option>Musculação geral</option><option>Perna</option><option>Peito</option><option>Costas</option><option>Ombro</option><option>Corrida/Cardio</option></select></div>
+<div><label>Estilo desejado</label><select id="estilo"><option>Equilibrado</option><option>Discreto</option><option>Forte</option><option>Premium</option><option>Colorido</option></select></div>
+</div>
+<div class="row" style="margin-top:10px"><button onclick="gerarLook()">IA montar look</button><button class="secondary" onclick="registrarLook()">Registrar look sugerido</button></div>
+<div id="resultado" class="card result hidden" style="margin-top:12px"></div>
+</section>
+
+<section id="avaliar" class="card hidden">
+<h2>📸 Avaliar foto do look vestido</h2>
+<div class="grid">
+<div>
+<label>Foto do look completo</label>
+<input id="fotoLook" type="file" accept="image/*" capture="environment" onchange="previewLook(event)">
+<img id="lookPreview" class="preview hidden" alt="Foto do look">
+<label>Peças usadas</label>
+<select id="lookTop"></select>
+<select id="lookBottom" style="margin-top:8px"></select>
+<select id="lookShoe" style="margin-top:8px"></select>
+<label>Observação do treino</label>
+<input id="lookObs" placeholder="Ex.: perna, corrida, treino forte...">
+<div class="row" style="margin-top:10px">
+<button onclick="avaliarLook()">Analisar look</button>
+<button class="secondary" onclick="salvarLookAvaliado()">Salvar no histórico</button>
+</div>
+</div>
+<div id="avaliacaoResultado" class="card result hidden"></div>
+</div>
+</section>
+
+<section id="cadastro" class="card hidden">
+<h2>📸 Cadastro inteligente de peça</h2>
+<div class="grid">
+<div>
+<label>Tipo</label><select id="tipoPeca"><option value="top">Regata/Camiseta</option><option value="bottom">Short/Bermuda</option><option value="shoe">Tênis</option></select>
+<label>Foto da peça</label><input id="fotoPeca" type="file" accept="image/*" capture="environment" onchange="previewFoto(event)">
+<img id="fotoPreview" class="preview hidden" alt="Prévia">
+<div class="row" style="margin-top:10px"><button type="button" onclick="analisarFoto()">Reconhecer e preencher</button><button type="button" class="secondary" onclick="limparFoto()">Remover foto</button></div>
+<label>Nome da peça</label><input id="nomePeca" placeholder="Ex.: Regata azul Adidas">
+<label>Cor/ícone</label><select id="emojiPeca"><option>⚫</option><option>⚪</option><option>🔵</option><option>🔴</option><option>🟠</option><option>🟢</option><option>💛</option><option>🍷</option><option>⚪🟢</option><option>⚪⚫</option><option>🟧🟢</option><option>🩷💙💛</option><option>💙💜</option><option>💙💛</option></select>
+<label>Marca</label><input id="marcaPeca" placeholder="Ex.: Adidas, Nike, Asics">
+<label>Observações / análise</label><textarea id="analisePeca"></textarea>
+<button style="margin-top:10px" onclick="addPeca()">Salvar item</button>
+</div>
+<div><h3>Estoque atual</h3><div id="estoque" class="listBox"></div></div>
+</div>
+</section>
+
+<section id="indisp" class="card hidden">
+<h2>🧺 Peças sujas/indisponíveis</h2>
+<p class="small">Marque o que está sujo, lavando ou indisponível. A IA não usará essas peças.</p>
+<div class="row"><button onclick="salvarIndisponiveis()">Salvar indisponíveis</button><button class="secondary" onclick="limparIndisponiveis()">Liberar todas</button></div>
+<div id="indisponiveisLista" class="grid" style="margin-top:12px"></div>
+</section>
+
+<section id="historico" class="card hidden">
+<h2>📋 Histórico</h2><div id="historicoLista" class="listBox"></div><button class="danger" style="margin-top:10px" onclick="limparHistorico()">Limpar histórico</button>
+</section>
+
+<section id="ranking" class="card hidden">
+<h2>🏆 Ranking dos melhores looks</h2>
+<div id="rankingLista" class="listBox"></div>
+</section>
+
+<section id="stats" class="card hidden">
+<h2>📊 Dashboard</h2>
+<div id="statsBox" class="grid"></div>
+<h3>Peças esquecidas</h3><div id="esquecidasBox" class="listBox"></div>
+</section>
+
+<section id="regras" class="card hidden">
+<h2>🚫 Regras de bloqueio</h2>
+<div class="grid">
+<div><label>Dias para regatas/camisetas</label><input id="diasTop" type="number" min="0"></div>
+<div><label>Dias para shorts/bermudas</label><input id="diasBottom" type="number" min="0"></div>
+<div><label>Dias para tênis</label><input id="diasShoe" type="number" min="0"></div>
+</div>
+<button onclick="salvarRegras()">Salvar regras</button>
+<h3>Bloqueados agora</h3><div id="bloqueadosLista"></div>
+</section>
+
+<section id="backup" class="card hidden">
+<h2>💾 Backup e restauração</h2>
+<div class="row"><button onclick="exportarDados()">Exportar JSON</button><button class="secondary" onclick="document.getElementById('importFile').click()">Importar JSON</button></div>
+<input id="importFile" class="hidden" type="file" accept="application/json" onchange="importarDados(event)">
+</section>
+</main>
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
+</body>
+</html>
