@@ -1,12 +1,10 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TreinoLook AI</title>
-<meta name="theme-color" content="#080b14">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TreinoLook AI</title><meta name="theme-color" content="#080b14">
 <style>
-:root{--bg:#080b14;--card:rgba(255,255,255,.09);--stroke:rgba(255,255,255,.16);--text:#f8fafc;--muted:#aab3c5;--a:#7c3aed;--b:#06b6d4}
+:root{--card:rgba(255,255,255,.09);--stroke:rgba(255,255,255,.16);--text:#f8fafc;--muted:#aab3c5;--a:#7c3aed;--b:#06b6d4}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,system-ui,sans-serif;color:var(--text);background:radial-gradient(circle at 0 0,rgba(124,58,237,.45),transparent 35%),radial-gradient(circle at 100% 0,rgba(6,182,212,.28),transparent 30%),linear-gradient(135deg,#070914,#111827 60%,#050816);min-height:100vh}
 .wrap{max-width:1100px;margin:auto;padding:20px}.hero{border:1px solid var(--stroke);border-radius:28px;padding:28px;background:linear-gradient(135deg,rgba(124,58,237,.38),rgba(6,182,212,.16));box-shadow:0 25px 70px rgba(0,0,0,.35)}
 h1{font-size:clamp(34px,6vw,62px);margin:0;line-height:.95}.sub{color:#dbeafe;font-size:17px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.card{background:var(--card);border:1px solid var(--stroke);border-radius:24px;padding:20px;backdrop-filter:blur(14px)}.wide{grid-column:1/-1}
@@ -14,104 +12,41 @@ h1{font-size:clamp(34px,6vw,62px);margin:0;line-height:.95}.sub{color:#dbeafe;fo
 h2{margin:0 0 14px}label{color:var(--muted);font-weight:700;display:grid;gap:8px}select,input{width:100%;border:1px solid var(--stroke);border-radius:15px;padding:13px;background:rgba(8,11,20,.75);color:var(--text);font-size:15px}
 button,.file{border:0;border-radius:15px;padding:13px 16px;color:white;font-weight:800;cursor:pointer;background:rgba(255,255,255,.12);border:1px solid var(--stroke)}
 .primary{width:100%;margin-top:14px;background:linear-gradient(135deg,var(--a),var(--b))}.danger{color:#fecdd3}.mini{padding:8px 10px;border-radius:12px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab.on{background:linear-gradient(135deg,var(--a),var(--b))}
-.look{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.piece{padding:16px;border-radius:18px;background:rgba(255,255,255,.09);border:1px solid var(--stroke)}small,.muted{color:var(--muted)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.file{position:relative;overflow:hidden;display:inline-flex}.file input{position:absolute;inset:0;opacity:0}
+.look{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.piece{padding:16px;border-radius:18px;background:rgba(255,255,255,.09);border:1px solid var(--stroke)}small,.muted{color:var(--muted)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.file{position:relative;overflow:hidden;display:inline-flex}.file input{position:absolute;inset:0;opacity:0}.notice{padding:12px;border-radius:16px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.28);margin-top:12px;color:#bbf7d0}
 @media(max-width:800px){.grid,.look{grid-template-columns:1fr}.wide{grid-column:auto}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <section class="hero">
-    <small>TreinoLook AI v7 corrigido</small>
-    <h1>Look inteligente para treino</h1>
-    <p class="sub">Gera combinações respeitando: regata 15 dias sem repetir, tênis 2 dias e shorts variados.</p>
-  </section>
-
-  <main class="grid">
-    <section class="card wide">
-      <h2>Look do dia</h2>
-      <div class="grid" style="margin-top:0">
-        <label>Treino
-          <select id="treino"><option>Peito e bíceps</option><option>Costas</option><option>Perna</option><option>Ombro e tríceps</option><option>Cardio</option><option>Treino completo</option></select>
-        </label>
-        <label>Clima
-          <select id="clima"><option>Calor</option><option>Ameno</option><option>Frio</option><option>Chuva</option></select>
-        </label>
-      </div>
-      <button class="primary" onclick="gerarLook()">Gerar look</button>
-      <div id="resultado" style="margin-top:14px" class="muted">Cadastre peças ou clique em “Carregar exemplos”.</div>
-      <div class="actions">
-        <button onclick="salvarLook()">Salvar look usado hoje</button>
-        <button onclick="gerarLook()">Gerar outra opção</button>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Peças</h2>
-      <div class="tabs">
-        <button class="tab on" onclick="tipo='tops';marcarAbas();renderPecas()">Regatas</button>
-        <button class="tab" onclick="tipo='shorts';marcarAbas();renderPecas()">Shorts</button>
-        <button class="tab" onclick="tipo='shoes';marcarAbas();renderPecas()">Tênis</button>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:12px">
-        <input id="nome" placeholder="Nome da peça">
-        <input id="cor" placeholder="Cor">
-        <button onclick="adicionar()">Adicionar</button>
-      </div>
-      <button style="margin-top:10px" onclick="exemplos()">Carregar exemplos</button>
-      <div id="pecas"></div>
-    </section>
-
-    <section class="card">
-      <h2>Histórico</h2>
-      <button class="danger" onclick="limparHistorico()">Limpar histórico</button>
-      <div id="historico"></div>
-    </section>
-
-    <section class="card wide">
-      <h2>Backup</h2>
-      <div class="actions">
-        <button onclick="exportar()">Exportar backup</button>
-        <label class="file">Importar backup<input type="file" accept="application/json" onchange="importar(event)"></label>
-      </div>
-      <p class="muted">Agora esta versão funciona em um único arquivo principal: se esquecer style.css ou app.js, não quebra.</p>
-    </section>
-  </main>
-</div>
-
+</style></head>
+<body><div class="wrap">
+<section class="hero"><small>TreinoLook AI v8 com migração automática</small><h1>Look inteligente para treino</h1><p class="sub">Recupera os itens antigos salvos no navegador e mantém rotação: regata 15 dias, tênis 2 dias e shorts variados.</p><div id="migMsg"></div></section>
+<main class="grid">
+<section class="card wide"><h2>Look do dia</h2><div class="grid" style="margin-top:0"><label>Treino<select id="treino"><option>Peito e bíceps</option><option>Costas</option><option>Perna</option><option>Ombro e tríceps</option><option>Cardio</option><option>Treino completo</option></select></label><label>Clima<select id="clima"><option>Calor</option><option>Ameno</option><option>Frio</option><option>Chuva</option></select></label></div><button class="primary" onclick="gerarLook()">Gerar look</button><div id="resultado" style="margin-top:14px" class="muted">Cadastre peças ou use a migração automática dos dados antigos.</div><div class="actions"><button onclick="salvarLook()">Salvar look usado hoje</button><button onclick="gerarLook()">Gerar outra opção</button></div></section>
+<section class="card"><h2>Peças</h2><div class="tabs"><button class="tab on" onclick="tipo='tops';marcarAbas();renderPecas()">Regatas</button><button class="tab" onclick="tipo='shorts';marcarAbas();renderPecas()">Shorts</button><button class="tab" onclick="tipo='shoes';marcarAbas();renderPecas()">Tênis</button></div><div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:12px"><input id="nome" placeholder="Nome da peça"><input id="cor" placeholder="Cor"><button onclick="adicionar()">Adicionar</button></div><div class="actions"><button onclick="tentarMigrar()">Buscar dados antigos</button><button onclick="exemplos()">Carregar exemplos</button></div><div id="pecas"></div></section>
+<section class="card"><h2>Histórico</h2><button class="danger" onclick="limparHistorico()">Limpar histórico</button><div id="historico"></div></section>
+<section class="card wide"><h2>Backup</h2><div class="actions"><button onclick="exportar()">Exportar backup</button><label class="file">Importar backup<input type="file" accept="application/json" onchange="importar(event)"></label></div><p class="muted">Esta versão tenta ler também chaves antigas: treinolook_ai_v6, treinolook_v7, treinolook_ai, treinoLook, looksTreino e wardrobe.</p></section>
+</main></div>
 <script>
-var KEY="treinolook_v7";
-var tipo="tops";
-var lookAtual=null;
-var dados=JSON.parse(localStorage.getItem(KEY)||'{"inventory":{"tops":[],"shorts":[],"shoes":[]},"history":[]}');
-
+var KEY="treinolook_v8"; var OLD_KEYS=["treinolook_ai_v6","treinolook_v7","treinolook_ai_v5","treinolook_ai","treinoLook","looksTreino","wardrobe"]; var tipo="tops"; var lookAtual=null;
+function vazio(){return {inventory:{tops:[],shorts:[],shoes:[]},history:[]}}
+function normalizar(obj){if(!obj)return null;if(obj.inventory&&obj.inventory.tops&&obj.inventory.shorts&&obj.inventory.shoes){obj.history=obj.history||[];return obj}var inv={tops:[],shorts:[],shoes:[]}; if(obj.tops)inv.tops=obj.tops;if(obj.shorts)inv.shorts=obj.shorts;if(obj.shoes)inv.shoes=obj.shoes;if(obj.regatas)inv.tops=obj.regatas;if(obj.camisas)inv.tops=(inv.tops||[]).concat(obj.camisas);if(obj.tenis)inv.shoes=obj.tenis;if(obj.pecas){obj.pecas.forEach(function(p){var t=(p.type||p.tipo||"").toLowerCase(); if(t.includes("regata")||t.includes("camisa")||t==="top")inv.tops.push(p); else if(t.includes("short"))inv.shorts.push(p); else if(t.includes("tenis")||t.includes("tênis")||t.includes("shoe"))inv.shoes.push(p)})} return (inv.tops.length||inv.shorts.length||inv.shoes.length)?{inventory:inv,history:obj.history||obj.historico||[]}:null}
+function corrigirItens(d){["tops","shorts","shoes"].forEach(function(t){d.inventory[t]=(d.inventory[t]||[]).map(function(p,i){return {id:String(p.id||p.codigo||p.name||p.nome||Date.now()+Math.random()+i),name:String(p.name||p.nome||p.title||p.descricao||"Peça sem nome"),color:String(p.color||p.cor||"sem cor"),lastUsed:p.lastUsed||p.ultimoUso||p.last_used||null}})});d.history=d.history||[];return d}
+function carregar(){try{var atual=normalizar(JSON.parse(localStorage.getItem(KEY)||"null"));if(atual)return corrigirItens(atual)}catch(e){} for(var i=0;i<OLD_KEYS.length;i++){try{var old=normalizar(JSON.parse(localStorage.getItem(OLD_KEYS[i])||"null"));if(old){old=corrigirItens(old);localStorage.setItem(KEY,JSON.stringify(old));setTimeout(function(){document.getElementById("migMsg").innerHTML='<div class="notice">Dados antigos recuperados automaticamente.</div>'},0);return old}}catch(e){}} return vazio()}
+var dados=carregar();
+function tentarMigrar(){var antes=dados.inventory.tops.length+dados.inventory.shorts.length+dados.inventory.shoes.length;localStorage.removeItem(KEY);dados=carregar();salvar();renderTudo();var depois=dados.inventory.tops.length+dados.inventory.shorts.length+dados.inventory.shoes.length;alert(depois>antes?"Dados antigos recuperados.":"Não encontrei dados antigos neste navegador.")}
 function salvar(){localStorage.setItem(KEY,JSON.stringify(dados))}
 function dias(data){if(!data)return 999;return Math.floor((new Date()-new Date(data))/86400000)}
 function regra(t){return t==="tops"?15:t==="shoes"?2:1}
 function liberados(t){var r=regra(t);return dados.inventory[t].filter(function(p){return dias(p.lastUsed)>=r})}
 function escolher(t){var a=liberados(t);var pool=a.length?a:dados.inventory[t];return pool[Math.floor(Math.random()*pool.length)]||null}
-
-function gerarLook(){
-  var top=escolher("tops"), sh=escolher("shorts"), shoe=escolher("shoes");
-  if(!top||!sh||!shoe){document.getElementById("resultado").innerHTML='<p>Cadastre ao menos 1 regata, 1 short e 1 tênis.</p>';return}
-  lookAtual={date:new Date().toISOString(),treino:document.getElementById("treino").value,clima:document.getElementById("clima").value,top:top,shorts:sh,shoes:shoe};
-  document.getElementById("resultado").innerHTML='<div class="look"><div class="piece"><small>Regata</small><br><b>'+top.name+'</b><br><small>'+top.color+'</small></div><div class="piece"><small>Short</small><br><b>'+sh.name+'</b><br><small>'+sh.color+'</small></div><div class="piece"><small>Tênis</small><br><b>'+shoe.name+'</b><br><small>'+shoe.color+'</small></div></div><p class="muted">'+lookAtual.treino+' • '+lookAtual.clima+'</p>';
-}
-function salvarLook(){
- if(!lookAtual){alert("Gere um look primeiro.");return}
- ["tops","shorts","shoes"].forEach(function(t){var id=t==="tops"?lookAtual.top.id:t==="shorts"?lookAtual.shorts.id:lookAtual.shoes.id;var p=dados.inventory[t].find(function(x){return x.id===id});if(p)p.lastUsed=lookAtual.date});
- dados.history.unshift(lookAtual);lookAtual=null;salvar();renderTudo();alert("Look salvo no histórico.");
-}
-function adicionar(){var n=document.getElementById("nome").value.trim();var c=document.getElementById("cor").value.trim();if(!n)return;dados.inventory[tipo].push({id:String(Date.now()+Math.random()),name:n,color:c||"sem cor",lastUsed:null});document.getElementById("nome").value="";document.getElementById("cor").value="";salvar();renderPecas()}
+function gerarLook(){var top=escolher("tops"),sh=escolher("shorts"),shoe=escolher("shoes");if(!top||!sh||!shoe){document.getElementById("resultado").innerHTML='<p>Cadastre ao menos 1 regata, 1 short e 1 tênis.</p>';return}lookAtual={date:new Date().toISOString(),treino:document.getElementById("treino").value,clima:document.getElementById("clima").value,top:top,shorts:sh,shoes:shoe};document.getElementById("resultado").innerHTML='<div class="look"><div class="piece"><small>Regata</small><br><b>'+top.name+'</b><br><small>'+top.color+'</small></div><div class="piece"><small>Short</small><br><b>'+sh.name+'</b><br><small>'+sh.color+'</small></div><div class="piece"><small>Tênis</small><br><b>'+shoe.name+'</b><br><small>'+shoe.color+'</small></div></div><p class="muted">'+lookAtual.treino+' • '+lookAtual.clima+'</p>'}
+function salvarLook(){if(!lookAtual){alert("Gere um look primeiro.");return}["tops","shorts","shoes"].forEach(function(t){var id=t==="tops"?lookAtual.top.id:t==="shorts"?lookAtual.shorts.id:lookAtual.shoes.id;var p=dados.inventory[t].find(function(x){return x.id===id});if(p)p.lastUsed=lookAtual.date});dados.history.unshift(lookAtual);lookAtual=null;salvar();renderTudo();alert("Look salvo no histórico.")}
+function adicionar(){var n=document.getElementById("nome").value.trim(),c=document.getElementById("cor").value.trim();if(!n)return;dados.inventory[tipo].push({id:String(Date.now()+Math.random()),name:n,color:c||"sem cor",lastUsed:null});document.getElementById("nome").value="";document.getElementById("cor").value="";salvar();renderPecas()}
 function excluir(id){dados.inventory[tipo]=dados.inventory[tipo].filter(function(p){return p.id!==id});salvar();renderPecas()}
-function renderPecas(){var el=document.getElementById("pecas");var arr=dados.inventory[tipo];if(!arr.length){el.innerHTML='<p class="muted">Nenhuma peça cadastrada.</p>';return}el.innerHTML=arr.map(function(p){var falta=Math.max(0,regra(tipo)-dias(p.lastUsed));return '<div class="row"><div><b>'+p.name+'</b><br><small>'+p.color+' • último uso: '+(p.lastUsed?new Date(p.lastUsed).toLocaleDateString("pt-BR"):"nunca")+'</small></div><div><small>'+(falta?("bloq. "+falta+"d"):"liberado")+'</small><br><button class="mini danger" onclick="excluir(\''+p.id+'\')">Excluir</button></div></div>'}).join("")}
-function renderHistorico(){var el=document.getElementById("historico");if(!dados.history.length){el.innerHTML='<p class="muted">Nenhum look salvo.</p>';return}el.innerHTML=dados.history.map(function(h){return '<div class="row"><div><b>'+new Date(h.date).toLocaleDateString("pt-BR")+' • '+h.treino+'</b><br><small>'+h.top.name+' + '+h.shorts.name+' + '+h.shoes.name+'</small></div><small>'+h.clima+'</small></div>'}).join("")}
-function marcarAbas(){document.querySelectorAll(".tab").forEach(function(b){b.classList.remove("on")});var i=tipo==="tops"?0:tipo==="shorts"?1:2;document.querySelectorAll(".tab")[i].classList.add("on")}
+function renderPecas(){var el=document.getElementById("pecas"),arr=dados.inventory[tipo];if(!arr.length){el.innerHTML='<p class="muted">Nenhuma peça cadastrada.</p>';return}el.innerHTML=arr.map(function(p){var falta=Math.max(0,regra(tipo)-dias(p.lastUsed));return '<div class="row"><div><b>'+p.name+'</b><br><small>'+p.color+' • último uso: '+(p.lastUsed?new Date(p.lastUsed).toLocaleDateString("pt-BR"):"nunca")+'</small></div><div><small>'+(falta?("bloq. "+falta+"d"):"liberado")+'</small><br><button class="mini danger" onclick="excluir(\''+p.id+'\')">Excluir</button></div></div>'}).join("")}
+function renderHistorico(){var el=document.getElementById("historico");if(!dados.history.length){el.innerHTML='<p class="muted">Nenhum look salvo.</p>';return}el.innerHTML=dados.history.map(function(h){return '<div class="row"><div><b>'+new Date(h.date).toLocaleDateString("pt-BR")+' • '+(h.treino||h.workout||"Treino")+'</b><br><small>'+((h.top||{}).name||"-")+' + '+((h.shorts||{}).name||"-")+' + '+((h.shoes||{}).name||"-")+'</small></div><small>'+(h.clima||h.weather||"")+'</small></div>'}).join("")}
+function marcarAbas(){document.querySelectorAll(".tab").forEach(function(b){b.classList.remove("on")});document.querySelectorAll(".tab")[tipo==="tops"?0:tipo==="shorts"?1:2].classList.add("on")}
 function exemplos(){if(dados.inventory.tops.length||dados.inventory.shorts.length||dados.inventory.shoes.length){alert("Você já tem peças cadastradas.");return}dados.inventory.tops=[{id:"t1",name:"Regata branca Nike",color:"branca",lastUsed:null},{id:"t2",name:"Regata preta",color:"preta",lastUsed:null},{id:"t3",name:"Regata vermelha",color:"vermelha",lastUsed:null},{id:"t4",name:"Regata laranja",color:"laranja",lastUsed:null}];dados.inventory.shorts=[{id:"s1",name:"Short preto",color:"preto",lastUsed:null},{id:"s2",name:"Short azul",color:"azul",lastUsed:null},{id:"s3",name:"Short claro detalhe vermelho",color:"claro/vermelho",lastUsed:null}];dados.inventory.shoes=[{id:"p1",name:"Asics amarelo claro",color:"amarelo",lastUsed:null},{id:"p2",name:"Tênis azul com amarelo",color:"azul/amarelo",lastUsed:null},{id:"p3",name:"Asics verde",color:"verde",lastUsed:null}];salvar();renderTudo()}
 function limparHistorico(){if(confirm("Limpar histórico?")){dados.history=[];salvar();renderHistorico()}}
 function exportar(){var blob=new Blob([JSON.stringify(dados,null,2)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="treinolook-backup.json";a.click()}
-function importar(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(!j.inventory||!j.history)throw 1;dados=j;salvar();renderTudo();alert("Backup importado.")}catch(err){alert("Backup inválido.")}};r.readAsText(f)}
-function renderTudo(){renderPecas();renderHistorico();document.getElementById("resultado").innerHTML='Cadastre peças ou clique em “Carregar exemplos”.'}
+function importar(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=corrigirItens(normalizar(JSON.parse(r.result)));if(!j)throw 1;dados=j;salvar();renderTudo();alert("Backup importado.")}catch(err){alert("Backup inválido.")}};r.readAsText(f)}
+function renderTudo(){renderPecas();renderHistorico();document.getElementById("resultado").innerHTML='Cadastre peças ou gere o look do dia.'}
 renderTudo();
-</script>
-</body>
-</html>
+</script></body></html>
